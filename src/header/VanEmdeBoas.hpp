@@ -15,7 +15,7 @@ class VanEmdeBoas{
     void predecessor(int chave);
 
     private: 
-    tabela_dispersao cluster;
+    TabelaDispersao cluster;
     VanEmdeBoas* resumo;
 
     // valor, frequencia

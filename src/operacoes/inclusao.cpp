@@ -28,9 +28,9 @@ void VanEmdeBoas::inclusao(pair <int, int> p){
     // recursão nos filhos
     if(u > 2){
         p.first = ((1 << rb) - 1) & chave;
-        VanEmdeBoas * vEB = cluster[chave >> rb];
+        VanEmdeBoas * vEB = cluster.buscar(chave >> rb);
 
-        if(vEB->empty)
+        if(vEB == nullptr)
             resumo->inclusao({chave >> rb, 1});
         vEB -> inclusao(p);
     }
