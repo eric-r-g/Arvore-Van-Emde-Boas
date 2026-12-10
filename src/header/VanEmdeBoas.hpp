@@ -5,23 +5,30 @@
 
 using namespace std;
 
-
 class VanEmdeBoas{
     public:
     VanEmdeBoas(int sz);
     void imprimir();
-    void inclusao(int chaves);
+    void inclusao(pair <int, int> p);
     void remocao(int chave);
     void sucessor(int chave);
     void predecessor(int chave);
 
-    private:
-    
+    private: 
     tabela_dispersao cluster;
     VanEmdeBoas* resumo;
-    pair <int, int> v_min; // valor, frequencia
+
+    // valor, frequencia
+    pair <int, int> v_min; 
     pair <int, int> v_max;
+
+    // tamanho do universo
     int u;
+
+    // numero de bits a esquerda e a direita;
+    int lb, rb;
+
+    bool empty;
 };
 
 #endif
