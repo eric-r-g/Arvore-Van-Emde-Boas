@@ -1,18 +1,17 @@
-#include "VanEmdeBoas.hpp"
+#include "../header/VanEmdeBoas.hpp"
 #include <iostream>
 
 using namespace std;
 
-void VanEmdeBoas::impr_recur(int acum){
-    for(int i = 0; i < v_min.second; i++)
-        cout << v_min.first <<', ';
-
-    //TODO: pensar em como deixar linear
-}
-
 void VanEmdeBoas::imprimir(){
-    cout << "IMP" << endl;
-    if(!empty)
-        impr_recur(0);
-    cout << endl;
+    pair <int, int> at = v_min;
+    bool atl_1 = at.first != -1;
+
+    while(at.first != -1){
+        for(int i = 0; i < at.second; i++)
+            cout << at.first << ", ";
+        //at = sucessor(at.first);
+    }
+
+    if(atl_1) cout << endl;
 }

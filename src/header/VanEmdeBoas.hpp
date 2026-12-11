@@ -9,21 +9,21 @@ class VanEmdeBoas{
     public:
     VanEmdeBoas(int sz);
     void imprimir();
-    void inclusao(pair <int, int> p);
-    void remocao(int chave);
-    long long sucessor(u32 chave); //-1 se nao houver sucessor
-    void predecessor(int chave);
+    void inclusao(pair <u32, int> p);
+    void remocao(u32 chave, bool all);
+    long long sucessor(u32 chave); // -1 se nao houver sucessor
+    long long predecessor(u32 chave);  // -1 se não tiver predecessor
 
     private: 
     TabelaDispersao cluster;
     VanEmdeBoas* resumo;
 
     // valor, frequencia
-    pair <int, int> v_min; 
-    pair <int, int> v_max;
+    pair <u32, int> v_min; 
+    pair <u32, int> v_max;
 
     // tamanho do universo
-    int u;
+    u32 u;
 
     // numero de bits a esquerda e a direita;
     int lb, rb;

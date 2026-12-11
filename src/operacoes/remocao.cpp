@@ -1,31 +1,42 @@
 #include "VanEmdeBoas.hpp"
 
-void VanEmdeBoas::remocao(int chave, bool all){
-    if(empty)
-        return;
+void VanEmdeBoas::remocao(u32 chave, bool all){
+    if(empty) return;
     
-    // unico elemento
-    if(chave == v_max.first && chave == v_min.first && (v_min.second == 1 || all)){
-        v_min = {-1, 0};
-        v_max = {-1, 0};
-        empty = true;
+    // só há um elemento
+    if(v_max.first == v_min.first){
+        if(v_min.first == chave){
+            if(all || v_min.second == 1){
+                v_min = {0, 0};
+                v_max = {0, 0};
+                empty = true;
+            }
+            else{
+                v_min.second--;
+                v_max.second--;
+            }
+        }
+
         return;
     }
 
     if(u == 2){
-    if(v_min.first == chave){
-        v_min.second--;
-        if(v_min.second == 0){
-            if(v_min.first == v_max.first) v_min = {-1, 0};
-            else v_min = v_max;
+        if(v_min.first == chave){
+            if(all) v_min.second = 0;
+            else v_min.second--;
+
+            if(v_min.second == 0){
+                v_min = v_max;
+            }
+        } 
+        else if(v_max.first == chave){
+            if(all) v_max.second = 0;
+            else v_max.second--;
+
+            if(v_max.second == 0){
+                v_max = v_min;
+            }
         }
-    }
-    if(v_max.first == chave){
-        v_max.second--;
-        if(v_max.second == 0){
-            v_max = v_min;
-        }
-    }
     } else {
     bool transfer = false;
 
@@ -35,8 +46,8 @@ void VanEmdeBoas::remocao(int chave, bool all){
         else v_min.second--;
 
         if(v_min.second == 0){
-            int j = resumo->v_min.first;
-            pair <int, int> p = cluster[j]->v_min;
+            u32 j = resumo->v_min.first;
+            pair <int, int> p = cluster.buscar(j)->v_min;
             v_min.first = chave = (j << rb) + p.first;
             v_min.second = p.second;
             transfer = true;
@@ -44,8 +55,10 @@ void VanEmdeBoas::remocao(int chave, bool all){
         else return;
     }
 
+    VanEmdeBoas * vEB = cluster.buscar(chave >> rb);
+    if(vEB == nullptr) return;
+
     int del_chave = ((1 << rb) - 1) & chave;
-    VanEmdeBoas * vEB = cluster[chave >> rb];
     vEB->remocao(del_chave, transfer);
     if(vEB->empty)
         resumo->remocao(chave >> rb, false);
@@ -54,8 +67,8 @@ void VanEmdeBoas::remocao(int chave, bool all){
         if(resumo->empty)
             v_max = v_min;
         else {
-            int j = resumo->v_max.first;
-            pair <int, int> p = cluster[j]->v_max;
+            u32 j = resumo->v_max.first;
+            pair <int, int> p = cluster.buscar(j)->v_max;
             v_max.first = (j << rb) + p.first;
             v_max.second = p.second;
         }

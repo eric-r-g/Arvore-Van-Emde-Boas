@@ -1,13 +1,13 @@
 #include "VanEmdeBoas.hpp"
 
-void VanEmdeBoas::inclusao(pair <int, int> p){
+void VanEmdeBoas::inclusao(pair <u32, int> p){
     if(empty){
         v_max = p;
         v_min = p;
         empty = false;
         return;
     } 
-    int chave = p.first;
+    u32 chave = p.first;
 
     // tratamento do maior
     if(chave == v_max.first)
@@ -27,7 +27,7 @@ void VanEmdeBoas::inclusao(pair <int, int> p){
 
     // recursão nos filhos
     if(u > 2){
-        int h = chave >> rb;
+        u32 h = chave >> rb;
         p.first = ((1 << rb) - 1) & chave;
         VanEmdeBoas * vEB = cluster.buscar(h);
 
@@ -35,7 +35,8 @@ void VanEmdeBoas::inclusao(pair <int, int> p){
             vEB = new VanEmdeBoas(1 << rb);
             cluster.inserir(h, vEB);
 
-            if(resumo == nullptr) resumo = new VanEmdeBoas(1 << lb);
+            if(resumo == nullptr) 
+                resumo = new VanEmdeBoas(1 << lb);
             resumo->inclusao({h, 1});
         }
         vEB -> inclusao(p);
