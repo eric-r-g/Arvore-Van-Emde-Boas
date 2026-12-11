@@ -7,14 +7,14 @@ Paulo Eduardo Conrado Marinho (matrícula 567585) e Eric Rodrigues Gomes (matrí
 ## Descrição
 - **Linguagem de programação utilizada:** C++
 - **Estruturas:**
-  - **Entrada:**:
+  - **Entrada**:
     - Definida em `src/header/TabelaDispersao.hpp`
     - Estrutura é struct Entrada
     - Representa uma posição da tabela de dispersão
     - O campo chave corresponde à chave armazenada
     - O campo VanEmdeBoas* valor aponta para a estrutura associada (nullptr se vazia)
 
-  - **TabelaDispersao:**:
+  - **TabelaDispersao**:
     - Definida em `src/header/TabelaDispersao.hpp`
     - Classe é class TabelaDispersao
     - Mapeia chaves u32 para ponteiros VanEmdeBoas* usando simple tabulation hashing
@@ -25,7 +25,7 @@ Paulo Eduardo Conrado Marinho (matrícula 567585) e Eric Rodrigues Gomes (matrí
     - Os métodos internos hash e resize calculam o índice e redimensionam o vetor quando necessário
     
   
-  - **vanEmdeBoas:**
+  - **vanEmdeBoas**
     - Definida em `src/header/VanEmdeBoas.hpp`
     - Classe é class VanEmdeBoas
     - Guarda as informações de uma árvore vanEmdeBoas
@@ -41,7 +41,7 @@ Paulo Eduardo Conrado Marinho (matrícula 567585) e Eric Rodrigues Gomes (matrí
   - **Sucessor:** Procura o sucessor de uma chave ou no cluster que ela deveria está ou no próximo cluster existente até cair em um caso base
   - **antecessor:** parecido com o sucessor, mas fazendo o processo no sentido contrário, olha no próprio ou no cluster anterior.
   - **Inserção:** Vai descendo na árvore, verificando primeiro se o elemento é menor que o atual daquele nó, se sim faz a troca entre eles, e depois insere o restante em alguma sub-árvore até chegar em um nó vazio, mantendo ela devidamente atualizado.
-  - **Remoção:** vai descendo na árvore, verificando se o elemento não é o minimo da árvore atual, se for remove ele, e substitui pelo próximo minimo, necessitando agora remover esse novo cara de sua antiga sub-árvore
+  - **Remoção:** vai descendo na árvore, verificando se o elemento não é o minimo da árvore atual, se for remove ele, e substitui pelo próximo minimo, necessitando agora remover esse novo cara de sua antiga sub-árvore.
   todas as funções com exceção do antecessor foram adaptadas para lidar com repetição, o que muda as vezes um pouco da lógica
   
 
