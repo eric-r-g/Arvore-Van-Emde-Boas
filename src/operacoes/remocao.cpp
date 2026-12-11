@@ -1,4 +1,4 @@
-#include "VanEmdeBoas.hpp"
+#include "../header/VanEmdeBoas.hpp"
 
 void VanEmdeBoas::remocao(u32 chave, bool all){
     if(empty) return;

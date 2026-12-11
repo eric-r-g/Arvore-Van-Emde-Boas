@@ -1,4 +1,4 @@
-#include "VanEmdeBoas.hpp"
+#include "../header/VanEmdeBoas.hpp"
 
 pair <long long, int> VanEmdeBoas::sucessor(u32 chave){
     if(empty || chave >= v_max.first) return {-1, 0};

@@ -1,4 +1,4 @@
-#include "TabelaDispersao.hpp"
+#include "../header/TabelaDispersao.hpp"
 
 void TabelaDispersao::inserir(u32 chave, VanEmdeBoas* valor) {
     if(valor == nullptr) return ;

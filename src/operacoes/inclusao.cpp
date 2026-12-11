@@ -1,4 +1,4 @@
-#include "VanEmdeBoas.hpp"
+#include "../header/VanEmdeBoas.hpp"
 
 void VanEmdeBoas::inclusao(pair <u32, int> p){
     if(empty){

@@ -1,4 +1,4 @@
-#include "TabelaDispersao.hpp"
+#include "../header/TabelaDispersao.hpp"
 #include <random>
 #include <utility>
 

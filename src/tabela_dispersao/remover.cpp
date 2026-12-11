@@ -1,4 +1,4 @@
-#include "TabelaDispersao.hpp"
+#include "../header/TabelaDispersao.hpp"
 
 void TabelaDispersao::remover(u32 chave){
     u32 cap = tabela.size();

@@ -1,20 +1,21 @@
 #ifndef ESTRUTURAS_HPP
 #define ESTRUTURAS_HPP
-#include <TabelaDispersao.hpp>
+#include "TabelaDispersao.hpp"
 #include <vector>
+#include <string>
 
 using namespace std;
 
 class VanEmdeBoas{
     public:
     VanEmdeBoas(int sz);
-    void imprimir();
     void inclusao(pair <u32, int> p);
     void remocao(u32 chave, bool all);
 
     // sucessor usa um par porque ele é necessário para a impressão
     pair <long long, int> sucessor(u32 chave); // -1 se nao houver sucessor
     long long predecessor(u32 chave);  // -1 se não tiver predecessor
+    string imprimir();
 
     private: 
     TabelaDispersao cluster;

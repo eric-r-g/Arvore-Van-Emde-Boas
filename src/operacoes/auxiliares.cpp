@@ -1,4 +1,4 @@
-#include "VanEmdeBoas.hpp"
+#include "../header/VanEmdeBoas.hpp"
 
 VanEmdeBoas::VanEmdeBoas(int sz){
     u = sz;

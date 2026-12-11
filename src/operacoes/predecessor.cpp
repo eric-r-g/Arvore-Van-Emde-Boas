@@ -1,6 +1,4 @@
-#include "VanEmdeBoas.hpp"
-
-using namespace std;
+#include "../header/VanEmdeBoas.hpp"
 
 long long VanEmdeBoas::predecessor(u32 chave){
     if(empty || chave <= v_min.first) return -1;

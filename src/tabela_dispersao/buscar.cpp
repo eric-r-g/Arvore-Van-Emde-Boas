@@ -1,4 +1,4 @@
-#include "TabelaDispersao.hpp"
+#include "../header/TabelaDispersao.hpp"
 
 VanEmdeBoas* TabelaDispersao::buscar(u32 chave) {
     if(tabela.size() == 0) return nullptr;
