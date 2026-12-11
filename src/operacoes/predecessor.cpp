@@ -19,7 +19,7 @@ long long VanEmdeBoas::predecessor(u32 chave){
 
     //procurar no cluster anterior
     if(resumo == nullptr) return v_min.first;
-    u32 bef = resumo->predecessor(h);
+    long long bef = resumo->predecessor(h);
     if(bef == -1) return v_min.first;
 
     VanEmdeBoas* v = cluster.buscar(bef);

@@ -11,7 +11,9 @@ class VanEmdeBoas{
     void imprimir();
     void inclusao(pair <u32, int> p);
     void remocao(u32 chave, bool all);
-    long long sucessor(u32 chave); // -1 se nao houver sucessor
+
+    // sucessor usa um par porque ele é necessário para a impressão
+    pair <long long, int> sucessor(u32 chave); // -1 se nao houver sucessor
     long long predecessor(u32 chave);  // -1 se não tiver predecessor
 
     private: 
@@ -27,7 +29,6 @@ class VanEmdeBoas{
 
     // numero de bits a esquerda e a direita;
     int lb, rb;
-
     bool empty;
 };
 

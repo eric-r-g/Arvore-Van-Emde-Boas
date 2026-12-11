@@ -47,7 +47,7 @@ void VanEmdeBoas::remocao(u32 chave, bool all){
 
         if(v_min.second == 0){
             u32 j = resumo->v_min.first;
-            pair <int, int> p = cluster.buscar(j)->v_min;
+            pair <u32, int> p = cluster.buscar(j)->v_min;
             v_min.first = chave = (j << rb) + p.first;
             v_min.second = p.second;
             transfer = true;
@@ -58,17 +58,19 @@ void VanEmdeBoas::remocao(u32 chave, bool all){
     VanEmdeBoas * vEB = cluster.buscar(chave >> rb);
     if(vEB == nullptr) return;
 
-    int del_chave = ((1 << rb) - 1) & chave;
-    vEB->remocao(del_chave, transfer);
-    if(vEB->empty)
+    u32 del_chave = ((1 << rb) - 1) & chave;
+    vEB->remocao(del_chave, all || transfer);
+    if(vEB->empty){
         resumo->remocao(chave >> rb, false);
+        cluster.remover(chave >> rb);
+    }
 
     if(chave == v_max.first){
         if(resumo->empty)
             v_max = v_min;
         else {
             u32 j = resumo->v_max.first;
-            pair <int, int> p = cluster.buscar(j)->v_max;
+            pair <u32, int> p = cluster.buscar(j)->v_max;
             v_max.first = (j << rb) + p.first;
             v_max.second = p.second;
         }
