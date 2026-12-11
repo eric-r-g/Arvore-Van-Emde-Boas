@@ -27,11 +27,17 @@ void VanEmdeBoas::inclusao(pair <int, int> p){
 
     // recursão nos filhos
     if(u > 2){
+        int h = chave >> rb;
         p.first = ((1 << rb) - 1) & chave;
-        VanEmdeBoas * vEB = cluster.buscar(chave >> rb);
+        VanEmdeBoas * vEB = cluster.buscar(h);
 
-        if(vEB == nullptr)
-            resumo->inclusao({chave >> rb, 1});
+        if(vEB == nullptr){
+            vEB = new VanEmdeBoas(1 << rb);
+            cluster.inserir(h, vEB);
+
+            if(resumo == nullptr) resumo = new VanEmdeBoas(1 << lb);
+            resumo->inclusao({h, 1});
+        }
         vEB -> inclusao(p);
     }
     return;

@@ -11,7 +11,7 @@ class VanEmdeBoas{
     void imprimir();
     void inclusao(pair <int, int> p);
     void remocao(int chave);
-    void sucessor(int chave);
+    long long sucessor(u32 chave); //-1 se nao houver sucessor
     void predecessor(int chave);
 
     private: 
